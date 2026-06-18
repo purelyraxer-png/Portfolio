@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink font-body text-zinc-200 antialiased overflow-x-hidden;
+  }
+  ::selection {
+    @apply bg-crimson/30 text-white;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-zinc-700/60;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .glow-card {
+    @apply transition-all duration-300;
+  }
+  .glow-card:hover {
+    @apply -translate-y-1 border-crimson/50 shadow-[0_0_35px_-8px_rgba(239,68,68,0.45)];
+  }
+  /* animated red->blue headline gradient */
+  .text-siren {
+    @apply bg-gradient-to-r from-crimson via-blaze to-bolt bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: shimmer 7s ease-in-out infinite;
+  }
+  .section-pad {
+    @apply px-5 py-24 sm:px-8 lg:px-16;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 py-1 font-display text-[11px] text-zinc-300;
+  }
+  .input-glass {
+    @apply rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-bolt/60 focus:shadow-[0_0_18px_-8px_rgba(59,130,246,0.7)];
+  }
+}
